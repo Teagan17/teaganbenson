@@ -1077,5 +1077,19 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>
+  // Keep seminar sections collapsed on page load. Open one only when selected.
+  document.querySelectorAll('#seminar .seminar-dropdown').forEach((section) => {
+    section.removeAttribute('open');
+    section.addEventListener('toggle', () => {
+      if (section.open) {
+        document.querySelectorAll('#seminar .seminar-dropdown').forEach((other) => {
+          if (other !== section) other.removeAttribute('open');
+        });
+      }
+    });
+  });
+</script>
+
 </body>
 </html>
